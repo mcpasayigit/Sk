@@ -1,0 +1,126 @@
+name: Virüs taraması
+
+# Depodaki site kopyasını (site/) ClamAV ve scripts/virus_tarama.py ile tarar. Yalnızca okur: siteye ve depodaki
+# dosyalara dokunmaz. Rapor 'tarama-raporlari' dalına yazılır; ayrıca çalıştırmanın Summary sayfasında görünür.
+# dal: taranacak içerik dalı (varsayılan main). Canlı yoklamalar (web shell yolları, Sucuri) alan adına yapılır.
+on:
+  workflow_dispatch:
+    inputs:
+      dal:
+        description: Taranacak içeriğin dalı
+        required: false
+        default: main
+      host:
+        description: Alan adı (canlı yoklamalar ve "kendi alan adı" için)
+        required: false
+        default: suleymankaynak.com
+      canli:
+        description: Canlı site yoklamaları, Sucuri SiteCheck ve bulunan yabancı script adreslerinin yoklanması
+        type: boolean
+        required: false
+        default: true
+      clamav:
+        description: ClamAV taraması
+        type: boolean
+        required: false
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  tara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      DAL: ${{ github.event.inputs.dal || 'main' }}
+      HOST: ${{ github.event.inputs.host || 'suleymankaynak.com' }}
+      CANLI: ${{ github.event.inputs.canli }}
+      CLAMAV: ${{ github.event.inputs.clamav }}
+    steps:
+      - name: Girdileri doğrula
+        run: |
+          [[ "$DAL" =~ ^[A-Za-z0-9._/-]{1,80}$ ]] || { echo "Geçersiz dal adı"; exit 1; }
+          [[ "$HOST" =~ ^[a-z0-9.-]{3,100}$ ]] || { echo "Geçersiz alan adı"; exit 1; }
+
+      # Tarayıcı scripti çalıştırmanın başladığı daldan (main) gelir; taranan içerik ayrı klasöre alınır.
+      - name: Araçlar
+        uses: actions/checkout@v4
+        with:
+          path: araclar
+          persist-credentials: false
+          sparse-checkout: |
+            /scripts/
+          sparse-checkout-cone-mode: false
+
+      - name: Taranacak içerik
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.dal || 'main' }}
+          path: kopya
+          persist-credentials: false
+          sparse-checkout: |
+            /site/
+          sparse-checkout-cone-mode: false
+
+      - name: ClamAV kur ve imzaları güncelle
+        if: ${{ env.CLAMAV != 'false' }}
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq clamav clamav-freshclam >/dev/null
+          sudo systemctl stop clamav-freshclam 2>/dev/null || true
+          ok=0
+          for i in 1 2 3; do
+            if sudo freshclam; then ok=1; break; fi
+            echo "freshclam denemesi $i başarısız, bekleniyor"; sleep 45
+          done
+          [ "$ok" = 1 ] || echo "::warning title=ClamAV::İmzalar indirilemedi"
+          clamscan --version
+
+      - name: ClamAV taraması
+        if: ${{ env.CLAMAV != 'false' }}
+        run: |
+          mkdir -p cikti
+          { clamscan --version; echo "--- tarama başlıyor $(date -u +%FT%TZ)"; } > cikti/clamav.txt
+          set +e
+          clamscan -r -i --max-filesize=200M --max-scansize=1500M --max-files=100000 --alert-exceeds-max=no kopya/site >> cikti/clamav.txt 2>&1
+          echo "clamscan çıkış kodu: $?" >> cikti/clamav.txt
+          tail -16 cikti/clamav.txt
+
+      - name: Zararlı kod tarayıcısı (WordPress dosya bütünlüğü dahil)
+        run: |
+          mkdir -p cikti
+          sha="$(git -C kopya rev-parse --short HEAD)"
+          args=(--root kopya/site --site-host "$HOST" --cikti cikti --ad "$GITHUB_REPOSITORY@$DAL" --kaynak "dal $DAL, commit $sha" --online)
+          if [ "$CANLI" != "false" ]; then args+=(--canli); fi
+          if [ -f cikti/clamav.txt ]; then args+=(--clamav-log cikti/clamav.txt); fi
+          python3 -I araclar/scripts/virus_tarama.py "${args[@]}" | tee cikti/ozet.txt
+          echo "::notice title=Özet::$(head -c 400 cikti/ozet.txt)"
+          head -c 900000 cikti/virus_taramasi.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Raporu tarama-raporlari dalına yaz
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -d cikti ] || { echo "rapor yok"; exit 0; }
+          ts="$(date -u +%Y%m%d-%H%M)"
+          ad="${DAL//\//_}"
+          url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if ! git clone -q --depth 1 --branch tarama-raporlari "$url" rapor 2>/dev/null; then
+            mkdir rapor; git -C rapor init -q -b tarama-raporlari; git -C rapor remote add origin "$url"
+          fi
+          cd rapor
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p "raporlar/${ts}_${ad}"
+          cp -r ../cikti/. "raporlar/${ts}_${ad}/"
+          printf '# Tarama raporları\n\nBu dal yalnızca Actions > "Virüs taraması" çıktılarını içerir; site dosyaları burada yoktur.\n' > README.md
+          git add -A
+          git commit -q -m "Virüs taraması raporu: ${ad} ${ts} [skip ci]"
+          for i in 1 2 3 4 5; do
+            if git push -q origin HEAD:tarama-raporlari; then echo "rapor yazıldı: raporlar/${ts}_${ad}"; exit 0; fi
+            git fetch -q origin tarama-raporlari && git rebase -q origin/tarama-raporlari || true
+            sleep $((RANDOM % 6 + 3))
+          done
+          echo "::warning title=Rapor::Rapor dalı yazılamadı (Summary sayfasına bakın)"
