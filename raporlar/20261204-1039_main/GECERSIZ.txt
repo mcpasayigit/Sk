@@ -1,0 +1,9 @@
+BU RAPOR GEÇERSİZ (canlı yoklama bölümü yanlış alarm).
+
+Tarama sırasında site, tarayıcının isteklerine var olmayan adresler için bile aynı HTML sayfasını (HTTP 200) döndürdü
+(güvenlik duvarı engeli ya da geçici bir sayfa gibi). Bu yüzden raporda görünen 28 "yüksek" canlı yoklama bulgusu
+(/.env, /wp-config.php, /cgi-bin/shell.php vb. "açık") gerçek değildir; bu dosyalar sitede yok.
+
+Tarayıcı bu durumu ayıracak şekilde düzeltildi (var olmayan adresler ve ana sayfa referans alınır) ve aynı dal yeniden
+tarandı. Geçerli rapor: raporlar/20261204-1053_main  (canlıyla birebir aynı içerik için: raporlar/20261204-1033_temiz).
+Bu rapordaki "yabancı script" bulguları (blog ve gallery sayfalarındaki 11 etiket) geçerlidir; yalnızca depodaki main dalındadır, canlı sitede yoktur.
