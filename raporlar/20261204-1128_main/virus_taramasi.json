@@ -1,0 +1,869 @@
+{
+ "surum": "1.0",
+ "ad": "mcpasayigit/Sk@main",
+ "kaynak": "dal main, commit 849a4d5",
+ "alan_adi": "suleymankaynak.com",
+ "tarih": "2026-12-04T11:28:25+00:00",
+ "dosya_sayisi": 2487,
+ "ozet": {
+  "yüksek": 0,
+  "orta": 0,
+  "düşük": 2,
+  "bilgi": 1
+ },
+ "clamav": null,
+ "butunluk": [
+  {
+   "bilesen": "WordPress çekirdeği",
+   "surum": "7.0.8",
+   "karsilastirilan": 7,
+   "eslesen": 7,
+   "farkli": 0,
+   "listede_yok": 0
+  },
+  {
+   "bilesen": "eklenti: contact-form-7",
+   "surum": "6.1.7",
+   "karsilastirilan": 3,
+   "eslesen": 3,
+   "farkli": 0,
+   "not": ""
+  },
+  {
+   "bilesen": "eklenti: foobox-image-lightbox",
+   "surum": "2.8.7",
+   "karsilastirilan": 2,
+   "eslesen": 2,
+   "farkli": 0,
+   "not": ""
+  },
+  {
+   "bilesen": "eklenti: gallery-by-supsystic",
+   "surum": "1.23.1",
+   "karsilastirilan": 2,
+   "eslesen": 2,
+   "farkli": 0,
+   "not": ""
+  },
+  {
+   "bilesen": "eklenti: instagram-feed",
+   "surum": "6.11.4",
+   "karsilastirilan": 2,
+   "eslesen": 2,
+   "farkli": 0,
+   "not": ""
+  },
+  {
+   "bilesen": "eklenti: jquery-migrate-helper-trunk",
+   "surum": "1.12.4-wp,1.4.1-wp",
+   "not": "wordpress.org'da bulunamadı (ticari/özel eklenti): dosyalar yalnızca gizleme taramasından geçti"
+  },
+  {
+   "bilesen": "eklenti: js_composer",
+   "surum": "5.0.1",
+   "not": "wordpress.org'da bulunamadı (ticari/özel eklenti): dosyalar yalnızca gizleme taramasından geçti"
+  },
+  {
+   "bilesen": "eklenti: lightview-plus",
+   "surum": "3.1.3",
+   "not": "wordpress.org'da bulunamadı (ticari/özel eklenti): dosyalar yalnızca gizleme taramasından geçti"
+  },
+  {
+   "bilesen": "eklenti: nextgen-gallery",
+   "surum": "4.2.4",
+   "karsilastirilan": 27,
+   "eslesen": 27,
+   "farkli": 0,
+   "not": ""
+  },
+  {
+   "bilesen": "eklenti: responsive-lightbox",
+   "surum": "2.7.8",
+   "karsilastirilan": 16,
+   "eslesen": 16,
+   "farkli": 0,
+   "not": ""
+  },
+  {
+   "bilesen": "eklenti: revslider",
+   "surum": "6.7.20",
+   "not": "wordpress.org'da bulunamadı (ticari/özel eklenti): dosyalar yalnızca gizleme taramasından geçti"
+  },
+  {
+   "bilesen": "tema: profkaynak",
+   "surum": "1.0.1",
+   "not": "özel/ticari tema: resmi sağlama listesi yok, yalnızca gizleme taramasından geçti"
+  }
+ ],
+ "gtm": [],
+ "dogrulanan_dosya": 59,
+ "dis_kontrol": {
+  "yollar": [
+   {
+    "yol": "shell.php",
+    "tur": "shell",
+    "durum": 404,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "c99.php",
+    "tur": "shell",
+    "durum": 404,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "r57.php",
+    "tur": "shell",
+    "durum": 404,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "wso.php",
+    "tur": "shell",
+    "durum": 404,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "alfa.php",
+    "tur": "shell",
+    "durum": 404,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "up.php",
+    "tur": "shell",
+    "durum": 404,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "uploader.php",
+    "tur": "shell",
+    "durum": 404,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "cmd.php",
+    "tur": "shell",
+    "durum": 404,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "x.php",
+    "tur": "shell",
+    "durum": 404,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "1.php",
+    "tur": "shell",
+    "durum": 404,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "wp-content/uploads/shell.php",
+    "tur": "shell",
+    "durum": 403,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "wp-content/uploads/up.php",
+    "tur": "shell",
+    "durum": 403,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "wp-content/plugins/shell.php",
+    "tur": "shell",
+    "durum": 404,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "wp-includes/shell.php",
+    "tur": "shell",
+    "durum": 404,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "cgi-bin/shell.php",
+    "tur": "shell",
+    "durum": 404,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "wp-config.php",
+    "tur": "gizli",
+    "durum": 404,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "wp-config.php.bak",
+    "tur": "gizli",
+    "durum": 404,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "wp-config.php.old",
+    "tur": "gizli",
+    "durum": 404,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "wp-config.php~",
+    "tur": "gizli",
+    "durum": 404,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": ".env",
+    "tur": "gizli",
+    "durum": 403,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": ".git/config",
+    "tur": "gizli",
+    "durum": 403,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": ".git/HEAD",
+    "tur": "gizli",
+    "durum": 403,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": ".svn/entries",
+    "tur": "gizli",
+    "durum": 403,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": ".htaccess",
+    "tur": "gizli",
+    "durum": 403,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "backup.zip",
+    "tur": "gizli",
+    "durum": 404,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "backup.sql",
+    "tur": "gizli",
+    "durum": 404,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "database.sql",
+    "tur": "gizli",
+    "durum": 404,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "db.sql",
+    "tur": "gizli",
+    "durum": 404,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "site.zip",
+    "tur": "gizli",
+    "durum": 404,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "www.zip",
+    "tur": "gizli",
+    "durum": 404,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "public_html.zip",
+    "tur": "gizli",
+    "durum": 404,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "wp-content/debug.log",
+    "tur": "gizli",
+    "durum": 404,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "error_log",
+    "tur": "gizli",
+    "durum": 404,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "phpinfo.php",
+    "tur": "gizli",
+    "durum": 404,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "info.php",
+    "tur": "gizli",
+    "durum": 404,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "test.php",
+    "tur": "gizli",
+    "durum": 404,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "wp-login.php",
+    "tur": "bilgi",
+    "durum": 403,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "xmlrpc.php",
+    "tur": "bilgi",
+    "durum": 403,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "wp-admin/",
+    "tur": "bilgi",
+    "durum": 404,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "wp-json/",
+    "tur": "bilgi",
+    "durum": 404,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "wp-admin/admin-ajax.php",
+    "tur": "bilgi",
+    "durum": 404,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "readme.html",
+    "tur": "bilgi",
+    "durum": 404,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "license.txt",
+    "tur": "bilgi",
+    "durum": 404,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "wp-content/",
+    "tur": "bilgi",
+    "durum": 403,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "wp-content/uploads/",
+    "tur": "bilgi",
+    "durum": 403,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "wp-includes/",
+    "tur": "bilgi",
+    "durum": 403,
+    "tip": "text/html",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "robots.txt",
+    "tur": "var",
+    "durum": 200,
+    "tip": "text/plain",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "sitemap.xml",
+    "tur": "var",
+    "durum": 200,
+    "tip": "application/xml",
+    "yonlendirme": ""
+   },
+   {
+    "yol": "ads.txt",
+    "tur": "var",
+    "durum": 404,
+    "tip": "text/html",
+    "yonlendirme": ""
+   }
+  ],
+  "sucuri": {
+   "http": 200,
+   "warnings": {
+    "site_issue": [
+     {
+      "msg": "403 Forbidden",
+      "type": "Site issue",
+      "info_url": "https://labs.sucuri.net/signatures/sitecheck/warning-400/?403",
+      "location": "https://suleymankaynak.com/basindan-secmeler/"
+     },
+     {
+      "msg": "403 Forbidden",
+      "type": "Site issue",
+      "info_url": "https://labs.sucuri.net/signatures/sitecheck/warning-400/?403",
+      "location": "https://suleymankaynak.com/curriculum-vitae/"
+     },
+     {
+      "msg": "404 Not Found",
+      "type": "Site issue",
+      "info_url": "https://labs.sucuri.net/signatures/sitecheck/warning-400/?404",
+      "location": "https://suleymankaynak.com/wp-content/plugins/lightview-plus/js/lightview/lightview.js?ver=3.1.3"
+     },
+     {
+      "msg": "404 Not Found",
+      "type": "Site issue",
+      "info_url": "https://labs.sucuri.net/signatures/sitecheck/warning-400/?404",
+      "location": "https://suleymankaynak.com/wp-content/plugins/lightview-plus/js/spinners/spinners.min.js?ver=3.1.3"
+     }
+    ]
+   },
+   "recommendations": {
+    "tls_major": {
+     "mixed_content": {
+      "pages": [
+       "http://suleymankaynak.com/wp-content/uploads/logo-black-1.png on https://suleymankaynak.com/",
+       "http://suleymankaynak.com/wp-content/uploads/logo-black-1.png on https://suleymankaynak.com/404javascript.js",
+       "http://suleymankaynak.com/wp-content/uploads/logo-black-1.png on https://suleymankaynak.com/404testpage4525d2fdc",
+       "http://suleymankaynak.com/wp-content/uploads/logo-black-1.png on https://suleymankaynak.com/ozgecmis/",
+       "http://suleymankaynak.com/wp-content/uploads/logo-black-1.png on https://suleymankaynak.com/uyelikler-ve-gorevler/",
+       "http://suleymankaynak.com/wp-content/uploads/logo-black-1.png on https://suleymankaynak.com/wp-content/plugins/lightview-plus/js/lightview/lightview.js?ver=3.1.3",
+       "http://suleymankaynak.com/wp-content/uploads/logo-black-1.png on https://suleymankaynak.com/wp-content/plugins/lightview-plus/js/spinners/spinners.min.js?ver=3.1.3",
+       "http://suleymankaynak.com/wp-content/uploads/logo-white-1.png on https://suleymankaynak.com/",
+       "http://suleymankaynak.com/wp-content/uploads/logo-white-1.png on https://suleymankaynak.com/404javascript.js",
+       "http://suleymankaynak.com/wp-content/uploads/logo-white-1.png on https://suleymankaynak.com/404testpage4525d2fdc",
+       "http://suleymankaynak.com/wp-content/uploads/logo-white-1.png on https://suleymankaynak.com/ozgecmis/",
+       "http://suleymankaynak.com/wp-content/uploads/logo-white-1.png on https://suleymankaynak.com/uyelikler-ve-gorevler/",
+       "http://suleymankaynak.com/wp-content/uploads/logo-white-1.png on https://suleymankaynak.com/wp-content/plugins/lightview-plus/js/lightview/lightview.js?ver=3.1.3",
+       "http://suleymankaynak.com/wp-content/uploads/logo-white-1.png on https://suleymankaynak.com/wp-content/plugins/lightview-plus/js/spinners/spinners.min.js?ver=3.1.3",
+       "http://www.suleymankaynak.com/wp-content/uploads/1419383305.jpg on https://suleymankaynak.com/ozgecmis/"
+      ]
+     }
+    },
+    "tls_minor": {
+     "no_stapled_ocsp": {}
+    },
+    "headers_minor": {
+     "csp": {
+      "details": "script-src, object-src, base-uri, frame-src"
+     },
+     "no_csp": {},
+     "x_frame_options": {},
+     "x_content_type_options": {},
+     "strict_transport_security": {}
+    },
+    "security_minor": {
+     "needs_waf": {}
+    }
+   },
+   "scan": {
+    "db_date": "2026-11-18T19:55:15Z",
+    "version": "2.15",
+    "duration": 1.875,
+    "last_scan": "2026-12-04T10:33:52Z"
+   }
+  },
+  "ioc": [],
+  "kanarya": {
+   "basta": [
+    [
+     404,
+     "text/html",
+     52909
+    ],
+    [
+     404,
+     "text/html",
+     52909
+    ],
+    [
+     404,
+     "text/html",
+     52909
+    ]
+   ],
+   "sonda": [
+    [
+     404,
+     "text/html",
+     52909
+    ],
+    [
+     404,
+     "text/html",
+     52909
+    ]
+   ]
+  },
+  "catch_all_sayisi": 0
+ },
+ "bulgular": [
+  {
+   "sev": "düşük",
+   "kural": "BOS_ARSIV",
+   "baslik": "Boş kategori/etiket arşiv sayfaları (yazısı olmayan; 148 sayfa, 0 tanesinde spam/yabancı yazı)",
+   "dosyalar": [
+    "category/genel-en/index.html",
+    "category/uncategorized-tr/index.html",
+    "category/yazilar/index.html",
+    "tag/a1/index.html",
+    "tag/a2/index.html",
+    "tag/abilities/index.html",
+    "tag/academic/index.html",
+    "tag/accounting/index.html",
+    "tag/adobe-photoshop/index.html",
+    "tag/advanced/index.html",
+    "tag/air/index.html",
+    "tag/apps/index.html",
+    "tag/art/index.html",
+    "tag/b1/index.html",
+    "tag/bar/index.html",
+    "tag/bartender/index.html",
+    "tag/brand-new/index.html",
+    "tag/browser/index.html",
+    "tag/build/index.html",
+    "tag/business-2/index.html",
+    "tag/business/index.html",
+    "tag/c/index.html",
+    "tag/campus/index.html",
+    "tag/certification/index.html",
+    "tag/chef/index.html",
+    "tag/cod/index.html",
+    "tag/codding/index.html",
+    "tag/coding/index.html",
+    "tag/college/index.html",
+    "tag/communication/index.html",
+    "tag/competition/index.html",
+    "tag/confidence/index.html",
+    "tag/confident/index.html",
+    "tag/content/index.html",
+    "tag/conversation-club/index.html",
+    "tag/cookery/index.html",
+    "tag/course/index.html",
+    "tag/courses/index.html",
+    "tag/css/index.html",
+    "tag/cuisine/index.html",
+    "tag/culinary-arts/index.html",
+    "tag/customer-service/index.html",
+    "tag/customer/index.html",
+    "tag/database/index.html",
+    "tag/de/index.html",
+    "tag/design/index.html",
+    "tag/development/index.html",
+    "tag/digital-marketing/index.html",
+    "tag/draw/index.html",
+    "tag/drinks/index.html",
+    "tag/eating/index.html",
+    "tag/education/index.html",
+    "tag/effective/index.html",
+    "tag/english/index.html",
+    "tag/extensive/index.html",
+    "tag/face-to-face/index.html",
+    "tag/fashion-design/index.html",
+    "tag/fashion/index.html",
+    "tag/food/index.html",
+    "tag/french/index.html",
+    "tag/friends/index.html",
+    "tag/german/index.html",
+    "tag/germany/index.html",
+    "tag/group/index.html",
+    "tag/guide/index.html",
+    "tag/handmade/index.html",
+    "tag/hr/index.html",
+    "tag/hrm/index.html",
+    "tag/html/index.html",
+    "tag/human-resource/index.html",
+    "tag/ielts/index.html",
+    "tag/india/index.html",
+    "tag/indian/index.html",
+    "tag/individual/index.html",
+    "tag/industrial/index.html",
+    "tag/intranet/index.html",
+    "tag/ios/index.html",
+    "tag/java/index.html",
+    "tag/language-program/index.html",
+    "tag/language/index.html",
+    "tag/learn/index.html",
+    "tag/management/index.html",
+    "tag/managment/index.html",
+    "tag/marketing/index.html",
+    "tag/master/index.html",
+    "tag/mixing/index.html",
+    "tag/mixology/index.html",
+    "tag/mockup/index.html",
+    "tag/mysql/index.html",
+    "tag/nature/index.html",
+    "tag/negotiations/index.html",
+    "tag/new/index.html",
+    "tag/objective-c/index.html",
+    "tag/online-2/index.html",
+    "tag/online/index.html",
+    "tag/onsite/index.html",
+    "tag/open-air/index.html",
+    "tag/os-x/index.html",
+    "tag/paint/index.html",
+    "tag/painting/index.html",
+    "tag/photograph/index.html",
+    "tag/photographing/index.html",
+    "tag/photography/index.html",
+    "tag/photojournalism/index.html",
+    "tag/php/index.html",
+    "tag/powerful/index.html",
+    "tag/professional-2/index.html",
+    "tag/professional/index.html",
+    "tag/programming/index.html",
+    "tag/reading/index.html",
+    "tag/research/index.html",
+    "tag/result/index.html",
+    "tag/safety/index.html",
+    "tag/science/index.html",
+    "tag/search-engine/index.html",
+    "tag/security/index.html",
+    "tag/seminar/index.html",
+    "tag/seo/index.html",
+    "tag/skills/index.html",
+    "tag/smart-choice/index.html",
+    "tag/smooth/index.html",
+    "tag/software/index.html",
+    "tag/solutions/index.html",
+    "tag/spanish/index.html",
+    "tag/speaking/index.html",
+    "tag/ssm/index.html",
+    "tag/step-by-step/index.html",
+    "tag/strong-skill/index.html",
+    "tag/student/index.html",
+    "tag/style/index.html",
+    "tag/success/index.html",
+    "tag/successful/index.html",
+    "tag/sucess/index.html",
+    "tag/swift/index.html",
+    "tag/tasty/index.html",
+    "tag/team-bulding/index.html",
+    "tag/technology/index.html",
+    "tag/tests/index.html",
+    "tag/traditional/index.html",
+    "tag/training/index.html",
+    "tag/tutor/index.html",
+    "tag/university-frendship/index.html",
+    "tag/university/index.html",
+    "tag/vocabulary/index.html",
+    "tag/web/index.html",
+    "tag/webpage/index.html",
+    "tag/well/index.html",
+    "tag/work/index.html"
+   ],
+   "adet": 148,
+   "kanit": "başlık: Genel – PROF.DR. SÜLEYMAN KAYNAK",
+   "aciklama": "Zararsız görünüyor (tema örnek etiketleri vb.); istenirse silinebilir.",
+   "dosya_sayisi": 148
+  },
+  {
+   "sev": "düşük",
+   "kural": "NADIR_LINK",
+   "baslik": "Az sayfada (en çok 3) geçen yabancı bağlantılar: 21 alan adı (gözden geçirin)",
+   "dosyalar": [
+    "atif-listesi/index.html",
+    "basindan-secmeler/index.html",
+    "press/index.html",
+    "miyopi-2/index.html",
+    "miyopi/index.html"
+   ],
+   "adet": 52,
+   "kanit": "apps.webofknowledge.com, books.google.com.tr, insanhaber.com, optisyeninsesi.com, saglik.bugun.com.tr, sozcu.com.tr, t24.com.tr, www.bausch.com.tr, www.cnnturk.com, www.gozkusurlari.com, www.haberekspres.com.tr, www.haberler.com, www.haberturk.com, www.hurriye…",
+   "aciklama": "Çoğu haber/kaynak göstergesi gibi meşru olabilir; tanımadığınız bir alan adı varsa bakın.",
+   "dosya_sayisi": 5
+  },
+  {
+   "sev": "bilgi",
+   "kural": "BOS_DOSYA",
+   "baslik": "Boş dosya",
+   "dosyalar": [
+    ".nojekyll",
+    "wp-content/plugins/responsive-lightbox/font/responsive-lightbox.svg"
+   ],
+   "adet": 2,
+   "kanit": "",
+   "aciklama": "",
+   "dosya_sayisi": 2
+  }
+ ],
+ "dis_sunucular": {
+  "stil": {
+   "fonts.googleapis.com": [
+    "404.html",
+    "about-me/index.html",
+    "atif-listesi/index.html",
+    "basindan-secmeler/index.html",
+    "blog-2/index.html"
+   ]
+  },
+  "a": {
+   "apps.webofknowledge.com": [
+    "atif-listesi/index.html",
+    "citation-list/index.html"
+   ],
+   "www.ncbi.nlm.nih.gov": [
+    "atif-listesi/index.html"
+   ],
+   "www.youtube.com": [
+    "basindan-secmeler/index.html",
+    "press/index.html"
+   ],
+   "www.hurriyet.com.tr": [
+    "basindan-secmeler/index.html",
+    "press/index.html"
+   ],
+   "www.cnnturk.com": [
+    "basindan-secmeler/index.html",
+    "press/index.html"
+   ],
+   "www.radikal.com.tr": [
+    "basindan-secmeler/index.html",
+    "press/index.html"
+   ],
+   "www.izmirtabip.org.tr": [
+    "basindan-secmeler/index.html",
+    "press/index.html"
+   ],
+   "www.haberler.com": [
+    "basindan-secmeler/index.html",
+    "press/index.html"
+   ],
+   "t24.com.tr": [
+    "basindan-secmeler/index.html",
+    "press/index.html"
+   ],
+   "www.mynet.com": [
+    "basindan-secmeler/index.html",
+    "press/index.html"
+   ],
+   "www.haberturk.com": [
+    "basindan-secmeler/index.html",
+    "press/index.html"
+   ],
+   "www.posta.com.tr": [
+    "basindan-secmeler/index.html",
+    "press/index.html"
+   ],
+   "optisyeninsesi.com": [
+    "basindan-secmeler/index.html",
+    "press/index.html"
+   ],
+   "saglik.bugun.com.tr": [
+    "basindan-secmeler/index.html",
+    "press/index.html"
+   ],
+   "www.ttb.org.tr": [
+    "basindan-secmeler/index.html",
+    "press/index.html"
+   ],
+   "www.haberekspres.com.tr": [
+    "basindan-secmeler/index.html",
+    "press/index.html"
+   ],
+   "www.gozkusurlari.com": [
+    "basindan-secmeler/index.html",
+    "press/index.html"
+   ],
+   "insanhaber.com": [
+    "basindan-secmeler/index.html",
+    "press/index.html"
+   ],
+   "www.zaman.com.tr": [
+    "basindan-secmeler/index.html",
+    "press/index.html"
+   ],
+   "sozcu.com.tr": [
+    "basindan-secmeler/index.html",
+    "press/index.html"
+   ],
+   "books.google.com.tr": [
+    "basindan-secmeler/index.html",
+    "press/index.html"
+   ],
+   "www.bausch.com.tr": [
+    "miyopi-2/index.html",
+    "miyopi/index.html"
+   ]
+  },
+  "script": {
+   "maps.googleapis.com": [
+    "homepage/index.html",
+    "index.html"
+   ]
+  },
+  "iframe": {
+   "www.google.com": [
+    "index.html"
+   ],
+   "docs.google.com": [
+    "memberships-and-duties/index.html",
+    "publications-scientific-studies/index.html",
+    "uyelikler-ve-gorevler/index.html",
+    "yayinlar-ve-bilimsel-calismalar/index.html"
+   ]
+  },
+  "görsel/medya": {
+   "gozsagligi.todnet.org": [
+    "katarakt-nedir-2/index.html",
+    "katarakt-nedir/index.html"
+   ]
+  }
+ },
+ "hatalar": []
+}
