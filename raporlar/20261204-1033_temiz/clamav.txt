@@ -1,0 +1,15 @@
+ClamAV 1.5.4/28201/Fri Dec  4 06:28:40 2026
+--- tarama başlıyor 2026-12-04T10:29:49Z
+
+----------- SCAN SUMMARY -----------
+Known viruses: 3628216
+Engine version: 1.5.4
+Scanned directories: 293
+Scanned files: 2485
+Infected files: 0
+Data scanned: 973.75 MiB
+Data read: 1.04 GiB (ratio 0.92:1)
+Time: 165.834 sec (2 m 45 s)
+Start Date: 2026:12:04 10:29:49
+End Date:   2026:12:04 10:32:35
+clamscan çıkış kodu: 0
