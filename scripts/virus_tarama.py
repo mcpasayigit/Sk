@@ -55,8 +55,9 @@ GUVENILIR = (
     "x.com", "twimg.com", "linkedin.com", "licdn.com", "pinterest.com", "wp.com", "wordpress.org",
     "w.org", "wordpress.com", "gravatar.com", "jsdelivr.net", "cdnjs.cloudflare.com", "unpkg.com",
     "jquery.com", "fontawesome.com", "bootstrapcdn.com", "recaptcha.net", "gtranslate.net",
-    "whatsapp.com", "wa.me",
+    "whatsapp.com", "wa.me", "goog",
 )
+GTM_ID = re.compile(r"\bGTM-[A-Z0-9]{4,10}\b")
 # Bu projede daha önce bulunmuş enjeksiyon alan adları (kesin zararlı olduğu iddia edilmez; yabancı ve beklenmeyen)
 BILINEN_ALAN = ("storerightdesicion.com", "specialadves.com")
 
@@ -242,6 +243,7 @@ class Ctx:
         self.js_dis_alan = defaultdict(set)
         self.yabanci_yazi = {}
         self.link_baglam = defaultdict(list)
+        self.gtm = Counter()
 
     def bizim(self, h):
         h = norm_host(h)
@@ -502,6 +504,8 @@ def analiz_html(ctx, rel, text):
     except Exception as e:  # bozuk HTML
         ctx.hata(rel, e)
         return None
+    for g in set(GTM_ID.findall(text)):
+        ctx.gtm[g] += 1
     # --- WordPress sürümü
     for g in o["generator"]:
         m = re.match(r"WordPress\s+([0-9][0-9.]*)", g.strip())
@@ -1280,6 +1284,89 @@ def canli_kontrol(ctx, host, sucuri=True):
     ctx.dis_kontrol = sonuc
 
 
+# Google Tag Manager: kapsayıcı (gtm.js) sitenin dosyalarında değil Google'da durur. Yönetim hesabı ele geçirilirse
+# sitenin kendi dosyalarına dokunmadan her sayfaya kod eklenebilir; bu yüzden sayfalarda geçen kimlikler indirilip bakılır.
+GTM_ETIKET = re.compile(r'"function"\s*:\s*"(__[A-Za-z0-9_]+)"')
+GTM_OZEL = re.compile(r'"vtp_(?:html|javascript)"\s*:\s*(?:\[\s*"template"\s*,\s*)?"((?:[^"\\]|\\.)*)"', re.S)
+GTM_ATTR_ALAN = re.compile(r"""(?:src|href|action)\s*=\s*["']?\s*(?:https?:)?//([A-Za-z0-9][A-Za-z0-9.-]*\.[A-Za-z]{2,})""", re.I)
+GTM_ZARARSIZ = re.compile(r"(?:^|\.)(?:schema\.org|w3\.org|sun\.com|mozilla\.org|apache\.org|example\.com|example\.org)$")
+
+
+def js_kacis_coz(s):
+    """JS/JSON dize kaçışlarını (\\uXXXX, \\xXX, \\/ vb.) çözer; GTM kapsayıcısındaki HTML bu biçimde saklanır."""
+    def f(m):
+        g = m.group(0)
+        c = g[1]
+        if c == "u" and len(g) == 6:
+            return chr(int(g[2:], 16))
+        if c == "x" and len(g) == 4:
+            return chr(int(g[2:], 16))
+        return {"n": "\n", "t": "\t", "r": "\r"}.get(c, c)
+    return yol_temiz(re.sub(r"\\(?:u[0-9a-fA-F]{4}|x[0-9a-fA-F]{2}|.)", f, s, flags=re.S))
+
+
+def gtm_incele(ctx, gid, body):
+    """İndirilmiş bir GTM kapsayıcısını inceler: etiket türleri, özel HTML/JS içindeki yabancı alan adları ve kod işaretleri.
+    Sonuç sözlüğünü döndürür, bulguları ctx'e ekler. Kapsayıcı içeriği saklanmaz."""
+    B = ctx.bul
+    ham = body.decode("utf-8", "replace")
+    ent = {"bayt": len(body), "sha256": hashlib.sha256(body).hexdigest()[:16],
+           "etiket_turleri": dict(Counter(GTM_ETIKET.findall(ham)).most_common(10))}
+    tum = js_kacis_coz(ham)
+    ozel = [js_kacis_coz(m.group(1)) for m in GTM_OZEL.finditer(ham)]
+    ent["ozel_kod_parcasi"] = len(ozel)
+
+    def yabanci(h):
+        h = h.lower().rstrip(".")
+        return not ctx.izinli(h) and not ctx.bizim(h) and not GTM_ZARARSIZ.search(h)
+
+    ozel_alan = set()
+    for p in ozel:
+        ozel_alan |= {h.lower() for h in JS_URL_ALAN.findall(p)} | {h.lower() for h in GTM_ATTR_ALAN.findall(p)}
+    tum_alan = {h.lower() for h in JS_URL_ALAN.findall(tum)}
+    ent["yabanci_alan_ozel_kod"] = sorted(h for h in ozel_alan if yabanci(h))[:15]
+    ent["yabanci_alan_diger"] = sorted(h for h in tum_alan - ozel_alan if yabanci(h))[:15]
+    kucuk = tum.lower()
+    bilinen = [d for d in BILINEN_ALAN if d in kucuk]
+    if bilinen:
+        ent["bilinen_alan"] = bilinen
+        B.ekle("yüksek", "GTM_BILINEN", "GTM kapsayıcısı (%s) bu projede daha önce bulunan yabancı alan adını içeriyor: %s" % (gid, ", ".join(bilinen)),
+               None, ", ".join(bilinen), anahtar=gid)
+    en_sk, en_isr = 0, []
+    for p in ozel[:80]:
+        sk, isr = js_isaretleri(p[:300000], ctx)
+        if sk > en_sk:
+            en_sk, en_isr = sk, isr
+    ent["kod_skoru"] = en_sk
+    if en_sk >= 5:
+        B.ekle("orta", "GTM_KOD", "GTM kapsayıcısındaki özel kodda şüpheli belirtiler (%s)" % gid, None,
+               "; ".join(a for a, _b in en_isr[:3]), anahtar=gid,
+               aciklama="Özel HTML/JS etiketi gizlenmiş kod, dış script yükleme ya da yönlendirme belirtisi taşıyor; etiketi GTM panelinde açıp kimin eklediğini doğrulayın.")
+    elif ent["yabanci_alan_ozel_kod"] or en_sk >= 3:
+        B.ekle("düşük", "GTM_OZEL_ALAN", "GTM özel kodu tanınmayan sunuculara başvuruyor (%s): %s" % (gid, ", ".join(ent["yabanci_alan_ozel_kod"][:6]) or "script yükleyici"),
+               None, "; ".join(a for a, _b in en_isr[:2]), anahtar=gid,
+               aciklama="Pazarlama/analiz araçları böyle yükleme yapar. Bunların sitenin sahibi tarafından eklendiğini ve GTM hesabına yalnızca yetkililerin eriştiğini doğrulayın.")
+    return ent
+
+
+def gtm_kontrol(ctx, taban="https://www.googletagmanager.com"):
+    sonuc = []
+    for gid, n in ctx.gtm.most_common(5):
+        ent = {"id": gid, "sayfa": n}
+        try:
+            st, _h, body = http_al("%s/gtm.js?id=%s" % (taban, gid), timeout=30, max_bayt=3_000_000)
+            ent["http"] = st
+            if st == 200 and body:
+                ent.update(gtm_incele(ctx, gid, body))
+        except Exception as e:
+            ent["hata"] = temiz(e, 120)
+        sonuc.append(ent)
+    if len(ctx.gtm) > 1:
+        ctx.bul.ekle("düşük", "GTM_COKLU", "Sayfalarda birden fazla GTM kimliği var: %s" % ", ".join(sorted(ctx.gtm)[:6]), None, "", anahtar="coklu",
+                     aciklama="Hangisinin sitenin sahibine ait olduğunu doğrulayın; tanımadığınız bir kimlik sonradan eklenmiş olabilir.")
+    ctx.bilgi["gtm"] = sonuc
+
+
 # --------------------------------------------------------------------------- ClamAV günlüğü
 def clamav_oku(ctx, yol):
     o = {"var": False}
@@ -1404,6 +1491,12 @@ def rapor_yaz(ctx, args, sure):
         for e in dk.get("ioc", []):
             w("- Bulunan yabancı script adresi yoklaması: `%s`" % temiz(json.dumps(e, ensure_ascii=False), 700))
         w("")
+    if ctx.bilgi.get("gtm"):
+        w("## Google Tag Manager kapsayıcıları")
+        w("")
+        for e in ctx.bilgi["gtm"]:
+            w("- `%s`" % temiz(json.dumps(e, ensure_ascii=False), 1300))
+        w("")
     if ctx.html:
         w("## Dosya türleri")
         w("")
@@ -1479,6 +1572,10 @@ def main():
             canli_kontrol(ctx, a.site_host)
         except Exception as e:
             ctx.dis_kontrol = {"hata": temiz(e, 200)}
+        try:
+            gtm_kontrol(ctx)
+        except Exception as e:
+            ctx.bilgi["gtm"] = [{"hata": temiz(e, 150)}]
     if a.clamav_log:
         ctx.bilgi["clamav"] = clamav_oku(ctx, a.clamav_log)
     os.makedirs(a.cikti, exist_ok=True)
@@ -1489,7 +1586,7 @@ def main():
         "surum": SURUM, "ad": a.ad, "kaynak": a.kaynak, "alan_adi": ctx.site,
         "tarih": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "dosya_sayisi": len(ctx.dosyalar), "ozet": ctx.bul.sayilar(),
-        "clamav": ctx.bilgi.get("clamav"), "butunluk": ctx.butunluk,
+        "clamav": ctx.bilgi.get("clamav"), "butunluk": ctx.butunluk, "gtm": ctx.bilgi.get("gtm"),
         "dogrulanan_dosya": len(ctx.dogrulanan), "dis_kontrol": {k: v for k, v in ctx.dis_kontrol.items() if k != "sucuri_ham"},
         "bulgular": ctx.bul.liste(),
         "dis_sunucular": {t: {h: sorted(s)[:5] for h, s in d.items()} for t, d in ctx.dis.items()},
