@@ -55,7 +55,8 @@ GUVENILIR = (
     "x.com", "twimg.com", "linkedin.com", "licdn.com", "pinterest.com", "wp.com", "wordpress.org",
     "w.org", "wordpress.com", "gravatar.com", "jsdelivr.net", "cdnjs.cloudflare.com", "unpkg.com",
     "jquery.com", "fontawesome.com", "bootstrapcdn.com", "recaptcha.net", "gtranslate.net",
-    "whatsapp.com", "wa.me", "goog",
+    "whatsapp.com", "wa.me",
+    "goog", "google",  # yalnızca Google'ın kayıt yaptırabildiği alan adı uzantıları (örn. cct.google, merchant-center-analytics.goog)
 )
 GTM_ID = re.compile(r"\bGTM-[A-Z0-9]{4,10}\b")
 # Bu projede daha önce bulunmuş enjeksiyon alan adları (kesin zararlı olduğu iddia edilmez; yabancı ve beklenmeyen)
@@ -1218,23 +1219,61 @@ def butunluk_kontrol(ctx, api, dl):
 
 
 # --------------------------------------------------------------------------- canlı site ve dış kontroller
-def canli_kontrol(ctx, host, sucuri=True):
+def parmak(body):
+    """Gövdenin sayı/belirteç farklarından bağımsız kısa parmak izi (iki yanıt aynı sayfa mı diye bakmak için)."""
+    t = body.decode("latin-1", "replace")
+    t = re.sub(r"[0-9A-Fa-f]{12,}", "#", t)
+    t = re.sub(r"\d+", "0", t)
+    t = re.sub(r"\s+", " ", t)
+    return hashlib.sha1(t.encode("latin-1", "replace")).hexdigest()[:12]
+
+
+def canli_kontrol(ctx, host, sucuri=True, taban=None):
     B = ctx.bul
     sonuc = {"yollar": [], "sucuri": None, "ioc": []}
-    taban = "https://%s/" % host
+    taban = taban or "https://%s/" % host
+
+    def al(yol):
+        try:
+            st, h, body = http_al(taban + yol, timeout=20, max_bayt=60000, takip=False)
+            return {"yol": yol, "durum": st, "tip": h.get("Content-Type", "").split(";")[0].strip(), "bayt": len(body), "parmak": parmak(body)}
+        except Exception as e:
+            return {"yol": yol, "durum": -1, "tip": "", "bayt": 0, "parmak": "", "hata": temiz(e, 80)}
 
     def dene(item):
         yol, tur = item
+        time.sleep(0.2)
         try:
-            st, h, body = http_al(taban + yol, timeout=20, max_bayt=4000, takip=False)
+            st, h, body = http_al(taban + yol, timeout=20, max_bayt=60000, takip=False)
             return yol, tur, st, h.get("Content-Type", ""), h.get("Location", ""), body
         except Exception as e:
             return yol, tur, -1, "", "", temiz(e, 80).encode()
 
-    with cf.ThreadPoolExecutor(6) as ex:
+    # Var olmayan adreslere (kanarya) ve ana sayfaya verilen yanıtlar: site her adrese 200 dönüyorsa ya da tarama sırasında bir
+    # güvenlik duvarı istekleri engelleyip aynı sayfayı gösteriyorsa, 200 yanıtı bir dosyanın var olduğunu kanıtlamaz.
+    rnd = os.urandom(4).hex()
+    kan_bas = [al("__tarama-yok-%s.php" % rnd), al("__tarama-yok-%s" % rnd), al("__tarama-yok-%s.txt" % rnd)]
+    ana = al("")
+    with cf.ThreadPoolExecutor(2) as ex:
         res = list(ex.map(dene, YOLLAR))
+    kan_son = [al("__tarama-yok-%s-b.php" % rnd), al("__tarama-yok-%s-b" % rnd)]
+    referans = [k for k in kan_bas + kan_son + [ana] if k["durum"] == 200]
+    sonuc["kanarya"] = {"basta": [[k["durum"], k["tip"], k["bayt"]] for k in kan_bas], "sonda": [[k["durum"], k["tip"], k["bayt"]] for k in kan_son]}
+
+    def referans_gibi(st, ct, body):
+        if st != 200:
+            return False
+        ct = ct.split(";")[0].strip()
+        pf, n = parmak(body), len(body)
+        return any(k["tip"] == ct and (k["parmak"] == pf or abs(k["bayt"] - n) <= max(64, int(k["bayt"] * 0.03))) for k in referans)
+
+    sayac_ca = 0
     for yol, tur, st, ct, loc, body in res:
-        sonuc["yollar"].append({"yol": yol, "tur": tur, "durum": st, "tip": ct.split(";")[0], "yonlendirme": loc[:100]})
+        ca = referans_gibi(st, ct, body)
+        sonuc["yollar"].append({"yol": yol, "tur": tur, "durum": st, "tip": ct.split(";")[0], "yonlendirme": loc[:100], **({"catch_all": True} if ca else {})})
+        if ca:
+            sayac_ca += 1
+            continue
         if tur == "shell" and st == 200:
             B.ekle("yüksek", "CANLI_SHELL", "Canlı sitede şüpheli dosya yanıt veriyor: /%s" % yol, None, "HTTP %s %s" % (st, ct), anahtar=yol)
         elif tur == "gizli" and st == 200:
@@ -1243,6 +1282,16 @@ def canli_kontrol(ctx, host, sucuri=True):
             B.ekle("orta", "CANLI_DIZIN", "Dizin listeleme açık: /%s" % yol, None, "Index of", anahtar=yol)
         elif tur == "bilgi" and st == 200 and not yol.endswith("/"):
             B.ekle("orta", "CANLI_WP", "Statik sitede WordPress/PHP uç noktası yanıt veriyor: /%s" % yol, None, "HTTP 200 %s" % ct, anahtar=yol)
+    sonuc["catch_all_sayisi"] = sayac_ca
+    if sayac_ca:
+        if any(k["durum"] == 200 for k in kan_bas):
+            B.ekle("düşük", "CANLI_CATCHALL", "Canlı site var olmayan adreslere de 200 yanıtı veriyor (%d yoklama bu yüzden değerlendirilemedi)" % sayac_ca, None,
+                   "kanarya: %s" % sonuc["kanarya"]["basta"], anahtar="catchall",
+                   aciklama="Site her adrese aynı sayfayı döndürüyor (yumuşak 404); 200 yanıtından 'dosya var' sonucu çıkarılamaz. Yoklama yalnızca farklı yanıtlar için geçerlidir.")
+        else:
+            B.ekle("düşük", "CANLI_ENGEL", "Yoklama sırasında site, var olmayan adreslere de 200 sayfa döndürmeye başladı (%d yoklama güvenilir değil)" % sayac_ca, None,
+                   "kanarya başta: %s, sonda: %s" % (sonuc["kanarya"]["basta"], sonuc["kanarya"]["sonda"]), anahtar="engel",
+                   aciklama="İlk istekler normal yanıtlanıp sonrakiler aynı sayfaya dönüyorsa sunucunun güvenlik duvarı/hız sınırı taramayı engelliyor olabilir. Bu sonuç dosya varlığı kanıtı değildir; birkaç dakika sonra yeniden çalıştırın.")
     if sucuri:
         try:
             st, _h, body = http_al("https://sitecheck.sucuri.net/api/v3/?scan=%s" % host, timeout=90, max_bayt=400000)
@@ -1312,6 +1361,9 @@ def gtm_incele(ctx, gid, body):
     ham = body.decode("utf-8", "replace")
     ent = {"bayt": len(body), "sha256": hashlib.sha256(body).hexdigest()[:16],
            "etiket_turleri": dict(Counter(GTM_ETIKET.findall(ham)).most_common(10))}
+    mv = re.search(r'"version"\s*:\s*"([0-9]{1,6})"', ham)
+    if mv:
+        ent["yayin_surumu"] = mv.group(1)
     tum = js_kacis_coz(ham)
     ozel = [js_kacis_coz(m.group(1)) for m in GTM_OZEL.finditer(ham)]
     ent["ozel_kod_parcasi"] = len(ozel)
@@ -1483,7 +1535,11 @@ def rapor_yaz(ctx, args, sure):
         if dk.get("yollar"):
             cevap = Counter(y["durum"] for y in dk["yollar"])
             w("- Yaygın web shell/yedek/yapılandırma yolları yoklandı (%d yol): yanıt dağılımı %s" % (len(dk["yollar"]), dict(cevap)))
-            acik = [y for y in dk["yollar"] if y["durum"] not in (404, 403, -1)]
+            if dk.get("kanarya"):
+                w("  - var olmayan adres denemesi (kanarya) yanıtları: başta %s, sonda %s" % (dk["kanarya"]["basta"], dk["kanarya"]["sonda"]))
+            if dk.get("catch_all_sayisi"):
+                w("  - %d yoklama, var olmayan adreslere/ana sayfaya verilen yanıtla aynı olduğu için değerlendirilmedi" % dk["catch_all_sayisi"])
+            acik = [y for y in dk["yollar"] if y["durum"] not in (404, 403, -1) and not y.get("catch_all")]
             for y in acik:
                 w("  - `/%s` → HTTP %s %s %s" % (y["yol"], y["durum"], y["tip"], y["yonlendirme"]))
         if dk.get("sucuri") is not None:
