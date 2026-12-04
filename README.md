@@ -51,5 +51,9 @@ sayfayı açan herkesin tarayıcısı bu adreslerden kod yükler. Ayrıntı ve s
 Veridyen sunucusundaki zararlı yazılım tarayıcısı bu etiketleri klonda kendisi sildi (blog'da 6, gallery'de 5 etiket; 55017 → 54552 ve
 211509 → 211118 bayt). cPanel bu yüzden klonu "değişmiş" sayıp Git panelinde "The system cannot deploy" dedi; dosyalar `.cpanel.yml`
 yerine Cron İşi ile kopyalandı. Canlı site bu nedenle temiz sürümü yayınlar. `temiz` dalı bu temiz sürümdür (yalnızca o 11 etiket çıkarılmış,
-`report/manifest.json` iki kayıt için güncel); sunucudakiyle bayt bayt aynıdır (ön kontrol: 2485/2485). Özgün (bulaşık) kopya `main` ve geçmişte durur.
+`report/manifest.json` iki kayıt için güncel); sunucudakiyle bayt bayt aynıdır (ön kontrol: 2485/2485).
+2026-12-04'te `temiz` dalı `main`'e birleştirildi: `main` artık canlıyla aynı temiz sürümdür (Canlı kontrol: 2485/2485). Etiketleri içeren özgün
+(bulaşık) kopya `yedek-2026-12-04-main` dalında ve geçmişte durur; temiz canlı sürümün yedeği `yedek-2026-12-04-canli` dalıdır. Sunucudaki klonda
+tarayıcının yaptığı değişiklik duruyorsa cPanel'den Deploy yine "The system cannot deploy" diyebilir; canlı site zaten bu sürümü yayınladığı için
+yeni bir yayına gerek yoktur.
 Başka şüpheli kod bulunmadı. Rapordaki "Dikkat" bölümündeki `curriculum-vitae` uyarısı yanlış alarmdı ("specialist" kelimesi).
